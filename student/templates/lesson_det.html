@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block base %}
+
+
+
+
+<h1 class="text-2xl text-center mt-5">Lesson details</h1>
+<h2 class="text-2xl text-blue-700">{{course}}</h2>
+<p>{{lesson}}</p>
+
+<div class="my-1 max-w-screen p-1">
+    <iframe width="100%" height="400" src="{{lesson.video}}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+
+<h1 class="font-bold text-center mt-24 text-2xl">Modules</h1>
+<!-- {% for i in course.modules.all %}
+<h3 class="text-green-600">{{i}}</h3>
+
+{% for lsn in i.lessons.all %}
+
+<p>{{lsn}}</p>
+
+{% endfor %}
+
+{% endfor %} -->
+
+
+<div class="mx-auto max-w-screen mt-24">
+            <div class="divide-y py-2 divide-gray-300">
+
+                {% for module in course.modules.all %}
+                <details class="group" open>
+                    <summary
+                        class="flex rounded-lg bg-blue-300 cursor-pointer list-none items-center justify-between py-4 text-lg font-medium text-secondary-900 group-open:text-primary-500">
+
+                        Module {{module.order}} : {{module.title}}
+
+                        <div class="flex justify-end items-center">
+                            <span class="text-sm text-gray-500">{{module.lessons.count}} lessons</span>
+
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                 viewBox="0 0 24 24" stroke-width="1.5"
+                                 stroke="currentColor" class="block h-5 w-5 group-open:hidden">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      d="M12 4.5v15m7.5-7.5h-15" />
+                            </svg>
+
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                 viewBox="0 0 24 24" stroke-width="1.5"
+                                 stroke="currentColor"
+                                 class="hidden h-5 w-5 group-open:block">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      d="M19.5 12h-15" />
+                            </svg>
+                        </div>
+                    </summary>
+
+                    <div class="pb-4 text-secondary-500">
+                        <ul class="divide-y divide-black">
+                            {% for lesson in module.lessons.all %}
+                                <li class="bg-purple-100 flex justify-between rounded-sm text-gray-600">
+                                    <span>
+                                        <a href="{% url 'lessondetails' course.id %}?module={{module.id}}&lesson={{lesson.id}}">
+                                            <i class="fa-solid fa-circle-play text-blue-700"></i>
+                                            {{forloop.counter}} - {{lesson.title}}
+                                        </a>
+                                    </span>
+
+                                    <span class="text-gray-500 text-xs">
+                                        15 Mins
+                                    </span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </details>
+                {% endfor %}
+
+            </div>
+        </div>
+
+{% endblock base %}
